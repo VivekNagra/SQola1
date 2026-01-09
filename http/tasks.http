@@ -1,0 +1,54 @@
+### Health check
+GET http://127.0.0.1:8000/health
+
+### Create task (valid)
+POST http://127.0.0.1:8000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Write documentation",
+  "description": "Add Test Plan, Strategy, Reflection",
+  "status": "TODO"
+}
+
+### Create task (invalid - whitespace title) -> should be 422
+POST http://127.0.0.1:8000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "   ",
+  "description": "Invalid title",
+  "status": "TODO"
+}
+
+### List tasks (should return array)
+GET http://127.0.0.1:8000/api/tasks
+
+### Get task by id (existing)
+GET http://127.0.0.1:8000/api/tasks/1
+
+### Get task by id (missing) -> should be 404
+GET http://127.0.0.1:8000/api/tasks/999
+
+### Update task (valid)
+PUT http://127.0.0.1:8000/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Write docs (updated)",
+  "status": "IN_PROGRESS"
+}
+
+### Update task (invalid - empty title) -> should be 422
+PUT http://127.0.0.1:8000/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "   "
+}
+
+### Delete task (existing) -> should be 204 No Content
+DELETE http://127.0.0.1:8000/api/tasks/1
+
+### Delete task (missing) -> should be 404
+DELETE http://127.0.0.1:8000/api/tasks/999
