@@ -1,17 +1,31 @@
-# Software Quality - Assignment: API Testing, Coverage, and Benchmarking
+# SQola1 – Software Quality Assignment (FastAPI)
 
-This project implements a simple CRUD REST API (Task Manager) and includes:
-- Unit tests + integration tests
-- >= 80% code coverage report
-- HTTP endpoint test scripts
-- Basic load testing with JMeter
-- Test Strategy + Test Plan
-- Reflection (max 1 A4)
+This repository contains a small CRUD REST API (Task Manager) implemented with Python + FastAPI.  
+It includes automated tests (unit + integration), coverage reporting, HTTP endpoint test scripts, and load testing results.
+
+## Project Overview
+- Entity: `Task`
+- Endpoints (CRUD):
+  - `POST /api/tasks`
+  - `GET /api/tasks`
+  - `GET /api/tasks/{id}`
+  - `PUT /api/tasks/{id}`
+  - `DELETE /api/tasks/{id}`
+- Health endpoint:
+  - `GET /health`
+
+## Tech Stack
+- Python + FastAPI + Uvicorn
+- Testing: pytest, FastAPI TestClient
+- Coverage: pytest-cov (HTML report generated in `htmlcov/`)
+- Manual endpoint tests: VS Code REST Client (`http/tasks.http`)
+- Load testing: Locust (`locust/locustfile.py`) + CSV exports (`locust/results_*`)
 
 ## Setup (Windows PowerShell)
+From the repository root:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-uvicorn app.main:app --reload
