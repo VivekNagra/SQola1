@@ -1,4 +1,4 @@
-# SQola1 – Software Quality Assignment (FastAPI)
+# SQola1 – Software Quality OLA (FastAPI)
 
 This repository contains a small CRUD REST API (Task Manager) implemented with Python + FastAPI.
 It includes automated tests (unit + integration), coverage reporting, HTTP endpoint test scripts, and load testing results.
